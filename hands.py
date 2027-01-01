@@ -77,7 +77,6 @@ class Player(Hand):
 
 
 class Dealer(Hand):
-    def dealer_turn(self) -> tuple[bool, int]:
+    def dealer_turn(self) -> None:
         while self.total < 17:
             self.hit()
-        return self.is_bust, self.total

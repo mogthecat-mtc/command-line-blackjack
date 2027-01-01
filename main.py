@@ -12,7 +12,7 @@ def print_cards(cards):
     print("\n".join(rows))
 
 
-def blackjack_check(player: object, dealer: object) -> tuple:
+def blackjack_check(player: hands.Player, dealer: hands.Dealer) -> tuple:
     if player.total == 21 and dealer.total == 21:
         return True, "Both players have 21. Tie."
 
@@ -31,6 +31,7 @@ def blackjack_check(player: object, dealer: object) -> tuple:
     else:
         return False, None
 
+def settle(player: hands.Player, dealer: hands.Dealer) -> str:
 
 def main():
     player = hands.Player()
@@ -86,6 +87,11 @@ def main():
                 break
             else:
                 print("Option not available.")  # add ability to split?
+
+        if not player.is_bust: 
+            dealer.dealer_turn()
+            print_cards(dealer.cards)
+            print(f"Dealer's total is {dealer.total}.")
 
 
 if __name__ == "__main__":
