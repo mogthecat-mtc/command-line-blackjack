@@ -1,5 +1,5 @@
-
 import hands
+import main
 
 
 def player_action(player: hands.Player) -> None:
@@ -15,7 +15,7 @@ def player_action(player: hands.Player) -> None:
         
         if choice == "1": # hit
             player.hit()
-            print_cards(player.cards)
+            main.print_cards(player.cards)
             print(f"You hit. Your total is {player.total}.")
 
         elif choice == "2": # stand
@@ -30,7 +30,7 @@ def player_action(player: hands.Player) -> None:
         elif choice == "4": # double
             player.wager *= 2
             player.hit()
-            print_cards(player.cards)
+            main.print_cards(player.cards)
             print(f"You doubled. Your total is {player.total}.")
             break
         
