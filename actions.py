@@ -2,8 +2,8 @@ import hands
 import main
 
 
-def player_action(player: hands.Player) -> None:
-    while player.total < 22: # can still action on 21
+def player_action(player: hands.Player) -> bool: # True if player surrenders, False otherwise
+    while player.total < 22:
         print("What would you like to do?")
         valid_actions, print_actions = player.action_space()
         print(*print_actions, sep="\n")  # unpacks the tuple
@@ -11,6 +11,7 @@ def player_action(player: hands.Player) -> None:
         choice = input("Choice: ")
 
         while choice not in valid_actions:
+            print("Option not available.")
             choice = input("Choice: ")
         
         if choice == "1": # hit
@@ -25,7 +26,7 @@ def player_action(player: hands.Player) -> None:
         elif choice == "3": # surrender
             player.balance -= player.wager / 2
             print(f"You surrendered. Your new balance is {player.balance}.")
-            break
+            return True 
 
         elif choice == "4": # double
             player.wager *= 2
@@ -36,6 +37,8 @@ def player_action(player: hands.Player) -> None:
         
         else:
             print("Option not available.")  # add ability to split?
+
+    return False  # player did not surrender
 
 
 def settle_blackjack(player: hands.Player, dealer: hands.Dealer) -> tuple[bool, str | None]:

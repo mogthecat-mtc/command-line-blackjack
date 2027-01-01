@@ -52,16 +52,16 @@ class Player(Hand):
         self._balance = 1000
         self._wager = 0
 
-    def action_space(self) -> tuple: # what does this return
+    def action_space(self) -> tuple[tuple[str, ...], tuple[str, ...]]:
         if len(self.cards) == 2:
             if self.wager * 2 > self.balance:   # cannot double nor split regardless of cards
-                return (1, 2, 3), ("1 - Hit", "2 - Stand", "3 - Surrender")
+                return ("1", "2", "3"), ("1 - Hit", "2 - Stand", "3 - Surrender")
             elif super().counts_equal:          # can cards be split
-                return (1, 2, 3, 4, 5), ("1 - Hit", "2 - Stand", "3 - Surrender", "4 - Double", "5 - Split")
+                return ("1", "2", "3", "4", "5"), ("1 - Hit", "2 - Stand", "3 - Surrender", "4 - Double", "5 - Split")
             else:                               # standard action space for first two cards
-                return (1, 2, 3, 4), ("1 - Hit", "2 - Stand", "3 - Surrender", "4 - Double")
+                return ("1", "2", "3", "4"), ("1 - Hit", "2 - Stand", "3 - Surrender", "4 - Double")
         else:                                   # action space for after drawn cards
-            return (1, 2), ("1 - Hit", "2 - Stand")
+            return ("1", "2"), ("1 - Hit", "2 - Stand")
 
     @property
     def wager(self) -> int:
@@ -69,12 +69,16 @@ class Player(Hand):
 
     @wager.setter
     def wager(self, value) -> None:
-        try:
-            int_value = int(value)
-        except ValueError:
+        if value is None:
+            raise ValueError("Wager cannot be None.")
+        if value == "q" or value == "Q":
+            raise ValueError("Thanks for playing.")
+        if not isinstance(value, int):
             raise ValueError("Wager must be an integer.")
+        int_value = int(value)
         if int_value <= 0:
             raise ValueError("Wager must be positive.")
+        
         self._wager = int_value
 
     @property

@@ -61,7 +61,8 @@ def main():
         if dealer.cards[0][0] == "A":
             print("Dealer has an Ace showing.")
 
-        actions.player_action(player)
+        if actions.player_action(player):
+            continue
 
         if not player.is_bust: 
             dealer.dealer_turn()
