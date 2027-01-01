@@ -38,7 +38,7 @@ class Hand:
     @property
     def counts_equal(self) -> bool:
         # True if value of first two cards are equal, False otherwise.
-        return self.cards[0][0] == self.cards[1][0]
+        return card_to_value(self.cards[0]) == card_to_value(self.cards[1])
 
     @property
     def suits_equal(self) -> bool:

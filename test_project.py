@@ -53,6 +53,7 @@ def test_split(monkeypatch):
     assert play(monkeypatch, "8 8 K 6 K 7 K 5", "100 5 1 2") == 800   # first busts, dealer still plays
     assert play(monkeypatch, "8 8 K 6 7 K K 5", "100 5 2 1") == 800   # second busts, dealer still plays
     assert play(monkeypatch, "8 8 K 7 3 3 K K", "100 5 4 4") == 1400  # double both
+    assert play(monkeypatch, "K Q K 7 K Q", "100 5 2 2") == 1200      # different ranks, same value
 
 
 # Types random things for 10,000 games, to check that nothing crashes.
