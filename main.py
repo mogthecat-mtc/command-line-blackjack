@@ -15,8 +15,7 @@ def print_cards(cards) -> None:
 def get_valid_wager(player: hands.Player) -> int:
     while True:
         try:
-            player.wager = int(
-                input(f"How much would you like to wager? Your current balance is {player.balance}."))
+            player.wager = int(input(f"How much would you like to wager? Your current balance is {player.balance}."))
 
             if player.wager > player.balance:
                 print("Please enter a wager you can afford.")
@@ -32,11 +31,13 @@ def get_valid_wager(player: hands.Player) -> int:
 
 
 def settle_insurance(player: hands.Player, dealer: hands.Dealer) -> None:
-    if dealer.cards[1][0] == "10" or dealer.cards[1][0] == "J" or dealer.cards[1][0] == "Q" or dealer.cards[1][0] == "K":
+    if dealer.total == 21:
         player.balance += player.wager
+
         print(f"You won insurance. Your new balance is {player.balance}.")
+
     else:
-        player.balance -= player.wager / 2
+        player.balance -= player.wager * 0.5
         print(f"You lost insurance. Your new balance is {player.balance}.")
 
 
@@ -61,12 +62,11 @@ def main():
 
         if dealer.cards[0][0] == "A":
             print("Dealer has an Ace showing.")
-            player.took_insurance = actions.player_insurance(player)
 
-        if player.took_insurance:
-            settle_insurance(player, dealer)
-        else:
-            blackjack, info = actions.settle_blackjack(player, dealer)
+            if actions.player_insurance(player):
+                settle_insurance(player, dealer)
+
+        blackjack, info = actions.settle_blackjack(player, dealer)
 
         if blackjack:
             print(dealer.cards)

@@ -51,7 +51,6 @@ class Player(Hand):
         super().__init__()
         self._balance = 1000
         self._wager = 0
-        self.took_insurance = False
 
     def action_space(self) -> tuple[tuple[str, ...], tuple[str, ...]]:
         if len(self.cards) == 2:
