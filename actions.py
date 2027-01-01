@@ -73,4 +73,26 @@ def settle(player: hands.Player, dealer: hands.Dealer) -> str:
         return f"You lose {player.wager}, and your new balance is {player.balance}."
     else:
         return f"Push, and your balance is {player.balance}."
-        
+
+
+def player_insurance(player: hands.Player) -> bool:
+    while True:
+
+        if player.balance < player.wager / 2:
+            print("You cannot afford insurance.")
+            break
+
+        choice = input("Would you like to take insurance? (y/n): ").lower()
+
+        if choice == "y":
+            insurance_wager = player.wager / 2
+            player.balance -= insurance_wager
+            print(f"You took insurance for {insurance_wager}. Your new balance is {player.balance}.")
+            return True
+
+        elif choice == "n":
+            print("You did not take insurance.")
+            return False
+
+        else:
+            print("Invalid choice. Please enter 'y' or 'n'.")

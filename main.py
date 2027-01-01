@@ -31,6 +31,15 @@ def get_valid_wager(player: hands.Player) -> int:
     return player.wager
 
 
+def settle_insurance(player: hands.Player, dealer: hands.Dealer) -> None:
+    if dealer.cards[1][0] == "10" or dealer.cards[1][0] == "J" or dealer.cards[1][0] == "Q" or dealer.cards[1][0] == "K":
+        player.balance += player.wager
+        print(f"You won insurance. Your new balance is {player.balance}.")
+    else:
+        player.balance -= player.wager / 2
+        print(f"You lost insurance. Your new balance is {player.balance}.")
+
+
 def main():
     player = hands.Player()
     dealer = hands.Dealer()
@@ -47,32 +56,36 @@ def main():
 
         print_cards([dealer.cards[0], ("?", "?")])
         print(f"Dealer has {dealer.cards[0][0]} showing.")
-
         print_cards(player.cards)
         print(f"Your total is {player.total}.")
 
-        blackjack, info = actions.settle_blackjack(player, dealer)
-
-        if blackjack:
-            print(info)
-
-            continue
-
         if dealer.cards[0][0] == "A":
             print("Dealer has an Ace showing.")
+            player.took_insurance = actions.player_insurance(player)
 
-        if actions.player_action(player):
+        if player.took_insurance:
+            settle_insurance(player, dealer)
+        else:
+            blackjack, info = actions.settle_blackjack(player, dealer)
+
+        if blackjack:
+            print(dealer.cards)
+            print(info)
+            continue
+
+        if actions.player_action(player): # player takes action
             continue
 
         if not player.is_bust: 
             dealer.dealer_turn()
             print_cards(dealer.cards)
+
             if dealer.is_bust:
                 print(f"Dealer bust with total {dealer.total}.")
             else:
                 print(f"Dealer's total is {dealer.total}.")
 
-        print(actions.settle(player, dealer))
+        print(actions.settle(player, dealer)) # settles the round
 
 
 if __name__ == "__main__":
