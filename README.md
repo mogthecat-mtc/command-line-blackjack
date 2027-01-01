@@ -1,7 +1,8 @@
 # command-line-blackjack
 
-A full game of blackjack played in the command line interface, with the full feature set of Blackjack (mostly). Programmed in Python.
+Video Demo: https://www.youtube.com/watch?v=xshuQmXB7Vo (depreciated)
 
+A full game of blackjack played in the command line interface, with the full feature set of Blackjack (mostly). Programmed in Python.
 You start with a balance of 1000 and play against the dealer until you quit or run out of money.
 
 ## How to run
