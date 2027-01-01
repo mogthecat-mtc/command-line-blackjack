@@ -2,6 +2,17 @@ import hands
 import main
 
 
+def print_cards(cards) -> None:
+    rows = [""] * 5
+    for rank, suit in cards:
+        rows[0] += "┌─────┐ "
+        rows[1] += f"│{rank:<2}   │ "
+        rows[2] += f"│  {suit}  │ "
+        rows[3] += f"│   {rank:>2}│ "
+        rows[4] += "└─────┘ "
+    print("\n".join(rows))
+
+
 def player_action(player: hands.Player) -> bool: # True if player surrenders, False otherwise
     while player.total < 22:
         print("What would you like to do?")
@@ -16,7 +27,7 @@ def player_action(player: hands.Player) -> bool: # True if player surrenders, Fa
         
         if choice == "1": # hit
             player.hit()
-            main.print_cards(player.cards)
+            print_cards(player.cards)
             print(f"You hit. Your total is {player.total}.")
 
         elif choice == "2": # stand
@@ -31,7 +42,7 @@ def player_action(player: hands.Player) -> bool: # True if player surrenders, Fa
         elif choice == "4": # double
             player.wager *= 2
             player.hit()
-            main.print_cards(player.cards)
+            print_cards(player.cards)
             print(f"You doubled. Your total is {player.total}.")
             break
         
