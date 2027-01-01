@@ -1,0 +1,83 @@
+import deck
+
+
+def card_to_value(card) -> int:
+    if card[0] == "J" or card[0] == "Q" or card[0] == "K":
+        return 10
+    elif card[0] == "A":
+        return 11
+    else:
+        return int(card[0])
+
+
+class Hand:
+    def __init__(self) -> None:
+        self.new_hand()
+
+    def new_hand(self) -> None:
+        self.cards = [deck.draw(), deck.draw()]
+
+    def hit(self) -> None:
+        self.cards.append(deck.draw())
+
+    @property
+    def total(self) -> int:  # returns hand total
+        total = sum(card_to_value(card) for card in self.cards)
+        aces = sum(card[0] == "A" for card in self.cards)
+
+        while total > 21 and aces:
+            total -= 10  # count an ace as 1 instead of 11
+            aces -= 1
+
+        return total
+
+    @property
+    def is_bust(self) -> bool:
+        return self.total > 21  # True if busted, False otherwise.
+
+    @property
+    def counts_equal(self) -> bool:
+        # True if value of first two cards are equal, False otherwise.
+        return self.cards[0][0] == self.cards[1][0]
+
+    @property
+    def suits_equal(self) -> bool:
+        # True if suits of first two cards are equal, False otherwise.
+        return self.cards[0][1] == self.cards[1][1]
+
+
+class Player(Hand):
+    def __init__(self) -> None:
+        super().__init__()
+        self.balance = 1000
+        self._wager = 0     # _ prevents a crash
+
+    def action_space(self) -> tuple:
+        if len(self.cards) == 2:
+            if super().counts_equal:
+                return ("1 - Hit", "2 - Stand", "3 - Double", "4 - Surrender", "5 - Split")
+            else:
+                return ("1 - Hit", "2 - Stand", "3 - Double", "4 - Surrender")
+        else:
+            return ("1 - Hit", "2 - Stand")
+
+    @property
+    def wager(self) -> int:
+        return self._wager
+
+    @wager.setter
+    def wager(self, value) -> None:
+        try:
+            int_value = int(value)
+        except ValueError:
+            raise ValueError("Wager must be an integer.")
+        if int_value <= 0:
+            raise ValueError("Wager must be positive.")
+        self._wager = int_value
+
+
+class Dealer(Hand):
+    def dealer_turn(self) -> tuple[bool, int]:
+        while self.total < 17:
+            self.hit()
+        return self.is_bust, self.total
