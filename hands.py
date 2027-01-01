@@ -49,7 +49,7 @@ class Hand:
 class Player(Hand):
     def __init__(self) -> None:
         super().__init__()
-        self.balance = 1000
+        self._balance = 1000
         self._wager = 0     # _ prevents a crash
 
     def action_space(self) -> tuple:
@@ -74,6 +74,20 @@ class Player(Hand):
         if int_value <= 0:
             raise ValueError("Wager must be positive.")
         self._wager = int_value
+
+    @property
+    def balance(self) -> int:
+        return self._balance
+
+    @balance.setter
+    def balance(self, value) -> None:
+        try:
+            int_value = int(value)
+        except ValueError:
+            raise ValueError("Balance must be an integer.")
+        if int_value < 0:
+            raise ValueError("Balance cannot be negative.")
+        self._balance = int_value
 
 
 class Dealer(Hand):

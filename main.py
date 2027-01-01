@@ -1,7 +1,7 @@
 import hands
 
 
-def print_cards(cards):
+def print_cards(cards) -> None:
     rows = [""] * 5
     for rank, suit in cards:
         rows[0] += "┌─────┐ "
@@ -12,7 +12,7 @@ def print_cards(cards):
     print("\n".join(rows))
 
 
-def blackjack_check(player: hands.Player, dealer: hands.Dealer) -> tuple:
+def blackjack_check(player: hands.Player, dealer: hands.Dealer) -> tuple[bool, str]:
     if player.total == 21 and dealer.total == 21:
         return True, "Both players have 21. Tie."
 
@@ -32,6 +32,15 @@ def blackjack_check(player: hands.Player, dealer: hands.Dealer) -> tuple:
         return False, None
 
 def settle(player: hands.Player, dealer: hands.Dealer) -> str:
+    if player.is_bust or player.total < dealer.total:
+        player.balance -= player.wager
+        return f"You lose {player.wager}, and your new balance is {player.balance}."
+    elif player.total > dealer.total or dealer.is_bust:
+        player.balance += player.wager
+        return f"You win {player.wager}, and your new balance is {player.balance}."
+    else:
+        return f"Push, and your balance is {player.balance}."
+
 
 def main():
     player = hands.Player()
@@ -68,6 +77,8 @@ def main():
             print(detail)
             continue
 
+        # Add insurance?
+
         while player.total < 22: # can still action on 21
             print("What would you like to do?")
             print(*player.action_space(), sep="\n")  # unpacks the tuple
@@ -91,7 +102,12 @@ def main():
         if not player.is_bust: 
             dealer.dealer_turn()
             print_cards(dealer.cards)
-            print(f"Dealer's total is {dealer.total}.")
+            if dealer.is_bust:
+                print(f"Dealer bust with total {dealer.total}.")
+            else:
+                print(f"Dealer's total is {dealer.total}.")
+
+        print(settle(player, dealer))
 
 
 if __name__ == "__main__":
