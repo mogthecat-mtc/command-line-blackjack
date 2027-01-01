@@ -80,7 +80,7 @@ def player_insurance(player: hands.Player) -> bool:
 
         if player.balance < player.wager * 1.5: # player wager + 1/2 wager for insurance
             print("You cannot afford insurance.")
-            break
+            return False
 
         choice = input("Would you like to take insurance? (y/n): ").lower()
 

@@ -1,5 +1,6 @@
 import hands
 import actions
+import sys
 
 def print_cards(cards) -> None:
     rows = [""] * 5
@@ -14,20 +15,22 @@ def print_cards(cards) -> None:
 
 def get_valid_wager(player: hands.Player) -> int:
     while True:
+        entry = input(f"Wager (balance {player.balance}, q to quit): ")
+
+        if entry.lower() == "q":
+            sys.exit("Thanks for playing.")
+
         try:
-            player.wager = int(input(f"How much would you like to wager? Your current balance is {player.balance}."))
-
-            if player.wager > player.balance:
-                print("Please enter a wager you can afford.")
-                continue
-
-            break
-
-        except ValueError:
-            print("Please enter an integer.")
+            player.wager = entry
+        except ValueError as e:
+            print(e)
             continue
 
-    return player.wager
+        if player.wager > player.balance:
+            print("Please enter a wager you can afford.")
+            continue
+
+        return player.wager
 
 
 def settle_insurance(player: hands.Player, dealer: hands.Dealer) -> None:
@@ -69,7 +72,7 @@ def main():
         blackjack, info = actions.settle_blackjack(player, dealer)
 
         if blackjack:
-            print(dealer.cards)
+            print_cards(dealer.cards)
             print(info)
             continue
 

@@ -69,13 +69,10 @@ class Player(Hand):
 
     @wager.setter
     def wager(self, value) -> None:
-        if value is None:
-            raise ValueError("Wager cannot be None.")
-        if value == "q" or value == "Q":
-            raise ValueError("Thanks for playing.")
-        if not isinstance(value, int):
+        try:
+            int_value = int(value)
+        except ValueError:
             raise ValueError("Wager must be an integer.")
-        int_value = int(value)
         if int_value <= 0:
             raise ValueError("Wager must be positive.")
         
