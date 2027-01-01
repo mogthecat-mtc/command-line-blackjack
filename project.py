@@ -45,10 +45,7 @@ def main():
 
         try:
             player.wager = int(
-                input(
-                    f"How much would you like to wager? Your current balance is {player.balance}."
-                )
-            )
+                input(f"How much would you like to wager? Your current balance is {player.balance}."))
 
             if player.wager > player.balance:
                 print("Please enter a wager you can afford.")
@@ -70,7 +67,7 @@ def main():
             print(detail)
             continue
 
-        while player.total < 22:
+        while player.total < 22: # can still action on 21
             print("What would you like to do?")
             print(*player.action_space(), sep="\n")  # unpacks the tuple
 
