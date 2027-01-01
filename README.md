@@ -9,4 +9,4 @@ python main.py
 - Dealer stands on soft 17.
 - Blackjack pays 3:2, suited blackjack pays 2:1.
 - Double available on all cards (and in the future, splits).
-- Early surrender available on your first two cards.
+- Late surrender available on your first two cards.
