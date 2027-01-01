@@ -1,5 +1,5 @@
 import hands
-import main
+import project
 
 
 def print_cards(cards) -> None:
@@ -50,7 +50,7 @@ def player_action(player: hands.Player) -> bool: # True if player surrenders, Fa
             player.split()
             print_cards(player.cards)
             print(f"You split. Your first hand's total is {player.total}.")
-            
+
     return False  # player did not surrender
 
 
