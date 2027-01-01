@@ -46,9 +46,11 @@ def player_action(player: hands.Player) -> bool: # True if player surrenders, Fa
             print(f"You doubled. Your total is {player.total}.")
             break
         
-        else:
-            print("Option not available.")  # add ability to split?
-
+        elif choice == "5": # split
+            player.split()
+            print_cards(player.cards)
+            print(f"You split. Your first hand's total is {player.total}.")
+            
     return False  # player did not surrender
 
 

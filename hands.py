@@ -52,14 +52,36 @@ class Player(Hand):
         self._balance = 1000
         self._wager = 0
 
+    def new_hand(self) -> None:
+        super().new_hand()
+        self.split_cards = []  # second hand, empty unless the player splits
+        self.split_wager = 0
+
+    def split(self) -> None:
+        self.split_cards = [self.cards.pop(), deck.draw()]
+        self.split_wager = self.wager
+        self.hit()
+
+    def swap_hands(self) -> None:  # switches between the first and second hand
+        self.cards, self.split_cards = self.split_cards, self.cards
+        self.wager, self.split_wager = self.split_wager, self.wager
+
     def action_space(self) -> tuple[tuple[str, ...], tuple[str, ...]]:
         if len(self.cards) == 2:
-            if self.wager * 2 > self.balance:   # cannot double nor split regardless of cards
+            if self.split_cards:                # already split, so no surrender or second split
+                if self.split_wager + self.wager * 2 > self.balance:
+                    return ("1", "2"), ("1 - Hit", "2 - Stand")
+                return ("1", "2", "4"), ("1 - Hit", "2 - Stand", "4 - Double")
+            
+            elif self.wager * 2 > self.balance: # cannot double nor split regardless of cards
                 return ("1", "2", "3"), ("1 - Hit", "2 - Stand", "3 - Surrender")
+            
             elif super().counts_equal:          # can cards be split
                 return ("1", "2", "3", "4", "5"), ("1 - Hit", "2 - Stand", "3 - Surrender", "4 - Double", "5 - Split")
+            
             else:                               # standard action space for first two cards
                 return ("1", "2", "3", "4"), ("1 - Hit", "2 - Stand", "3 - Surrender", "4 - Double")
+            
         else:                                   # action space for after drawn cards
             return ("1", "2"), ("1 - Hit", "2 - Stand")
 

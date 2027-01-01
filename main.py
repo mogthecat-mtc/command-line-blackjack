@@ -74,7 +74,18 @@ def main():
         if actions.player_action(player): # player takes action
             continue
 
-        if not player.is_bust: 
+        all_bust = player.is_bust
+
+        if player.split_cards: # play the second hand
+            player.swap_hands()
+            print("--- Second hand ---")
+            actions.print_cards(player.cards)
+            print(f"Your total is {player.total}.")
+            actions.player_action(player)
+            all_bust = all_bust and player.is_bust
+            player.swap_hands() # back to the first hand
+
+        if not all_bust:
             dealer.dealer_turn()
             actions.print_cards(dealer.cards)
 
@@ -84,6 +95,10 @@ def main():
                 print(f"Dealer's total is {dealer.total}.")
 
         print(actions.settle(player, dealer)) # settles the round
+
+        if player.split_cards: # settles the second hand
+            player.swap_hands()
+            print(actions.settle(player, dealer))
 
 
 if __name__ == "__main__":
