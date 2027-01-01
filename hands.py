@@ -50,16 +50,18 @@ class Player(Hand):
     def __init__(self) -> None:
         super().__init__()
         self._balance = 1000
-        self._wager = 0     # _ prevents a crash
+        self._wager = 0
 
-    def action_space(self) -> tuple:
+    def action_space(self) -> tuple: # what does this return
         if len(self.cards) == 2:
-            if super().counts_equal:
-                return ("1 - Hit", "2 - Stand", "3 - Double", "4 - Surrender", "5 - Split")
-            else:
-                return ("1 - Hit", "2 - Stand", "3 - Double", "4 - Surrender")
-        else:
-            return ("1 - Hit", "2 - Stand")
+            if self.wager * 2 > self.balance:   # cannot double nor split regardless of cards
+                return (1, 2, 3), ("1 - Hit", "2 - Stand", "3 - Surrender")
+            elif super().counts_equal:          # can cards be split
+                return (1, 2, 3, 4, 5), ("1 - Hit", "2 - Stand", "3 - Surrender", "4 - Double", "5 - Split")
+            else:                               # standard action space for first two cards
+                return (1, 2, 3, 4), ("1 - Hit", "2 - Stand", "3 - Surrender", "4 - Double")
+        else:                                   # action space for after drawn cards
+            return (1, 2), ("1 - Hit", "2 - Stand")
 
     @property
     def wager(self) -> int:
