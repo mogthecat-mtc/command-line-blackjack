@@ -1,5 +1,4 @@
 import hands
-import project
 
 
 def print_cards(cards) -> None:
